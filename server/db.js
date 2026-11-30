@@ -1,9 +1,12 @@
 require("dotenv").config();
-const mongoose = require("mongoose");
+const { MongoClient } = require("mongodb");
+
+const client = new MongoClient(process.env.MONGO_URI);
+const db = client.db("easyenlist");
 
 async function connectDB() {
-  await mongoose.connect(process.env.MONGO_URI);
+  await client.connect();
   console.log("MongoDB connected");
 }
 
-module.exports = connectDB;
+module.exports = { client, db, connectDB };
