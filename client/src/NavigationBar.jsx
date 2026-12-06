@@ -1,6 +1,10 @@
+/* Displays the main nav bar for Easy Enlist.
+Provides nav options for the dashboard,
+course search, shopping cart, & student schedule */
+
 function NavigationBar() {
     return (
-        <nav className="navbar">
+        <nav className="navbar"> 
             <div className="navbar-brand">
                 <h1>Easy Enlist</h1>
                 <span>Course Registration</span>
