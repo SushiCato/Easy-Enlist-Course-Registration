@@ -11,89 +11,75 @@ includes() - Checks if the course code or name contains the search query
  */
 
 import CourseCard from './CourseCard.jsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 /* Handles course searching & filtering based on user input */
-function CourseSearch() {
+function CourseSearch({ cart, addToCart }) {
     const [search, setSearch] = useState('');
     const [semester, setSemester] = useState('Spring 2027');
     const [subject, setSubject] = useState('');
     const [openOnly, setOpenOnly] = useState(false);
 
-/* Course data used to test the frontend independently.
-Will be replaced with data from backend API */
-const courses = [
-    {
-        id: 1,
-        code: 'ICSI 201',
-        name: 'Introduction to Computer Science',
-        subject: 'ICSI',
-        semester: 'Spring 2027',
-        credits: 4,
-        classNumber: '1001',
-        instructor: 'Dr. Alice Chen',
-        days: 'Monday, Wednesday',
-        time: '10:25 AM - 11:45 AM',
-        location: 'LC 7',
-        type: 'Lecture',
-        seats: 60
-    },
-    {
-        id: 2,
-        code: 'ICSI 213',
-        name: 'Data Structures',
-        subject: 'ICSI',
-        semester: 'Spring 2027',
-        credits: 4,
-        classNumber: '1020',
-        instructor: 'Dr. Carmen Lopez',
-        days: 'Monday, Wednesday',
-        time: '1:30 PM - 2:50 PM',
-        location: 'LC 5',
-        type: 'Lecture',
-        seats: 44
-    },
-    {
-        id: 3,
-        code: 'MATH 220',
-        name: 'Linear Algebra',
-        subject: 'MATH',
-        semester: 'Spring 2027',
-        credits: 3,
-        classNumber: '2020',
-        instructor: 'Dr. Brian Patel',
-        days: 'Tuesday, Thursday',
-        time: '9:00 AM - 10:20 AM',
-        location: 'ES 140',
-        type: 'Lecture',
-        seats: 40
-    },
-    {
-        id: 4,
-        code: 'ICSI 424',
-        name: 'Computer Security',
-        subject: 'ICSI',
-        semester: 'Spring 2027',
-        credits: 3,
-        classNumber: '1090',
-        instructor: 'Dr. David Kim',
-        days: 'Tuesday, Thursday',
-        time: '4:30 PM - 5:50 PM',
-        location: 'LC 23',
-        type: 'Lecture',
-        seats: 0
+
+// Store course records retrieved from the backend.
+const [courses, setCourses] = useState([]);
+
+// Track loading and error states.
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState('');
+
+
+// Retrieve course information when the component loads.
+useEffect(() => {
+    async function fetchCourses() {
+        try {
+            const response = await fetch('/api/courses');
+
+            if (!response.ok) {
+                throw new Error('Failed to retrieve courses.');
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+                throw new Error('Invalid course data received.');
+            }
+
+            setCourses(data);
+
+        } catch (err) {
+            setError(err.message);
+
+        } finally {
+            setLoading(false);
+        }
     }
-];
+
+    fetchCourses();
+}, []);
+
 
     /* Filters course catalog based on search criteria. 
     Course must satisfy all active filters to display in the results */
     const filteredCourses = courses.filter(course => {
         const query = search.trim().toLowerCase();
 
-        //Checks whether course code or name matches query.
-        const matchesSearch =
-            course.code.toLowerCase().includes(query) ||
-            course.name.toLowerCase().includes(query);
+        
+    // Match course codes, titles, class numbers, and instructors.
+    // Ignore capitalization and spaces in the search query.
+    const normalizedQuery = query.replace(/\s+/g, '');
+
+    const matchesSearch = [
+        course.code,
+        course.name,
+        course.classNumber,
+        course.instructor
+    ].some(value =>
+        String(value ?? '')
+            .toLowerCase()
+            .replace(/\s+/g, '')
+            .includes(normalizedQuery)
+);
 
         //Checks whether course belongs to selected subject (if any)
         const matchesSubject =
@@ -153,16 +139,18 @@ const courses = [
                     </select>
                 </div>
 
+                
                 <div className="filter-group">
-                    <label htmlFor="search">Course Name or Number</label>
+                    <label htmlFor="search">Search Courses</label>
                     <input
-                        id="search"
-                        type="text"
-                        placeholder="e.g. MATH 220"
-                        value={search}
-                        onChange={event => setSearch(event.target.value)}
-                    />
+                         id="search"
+                         type="text"
+                         placeholder="Course name, number, class #, or instructor"
+                         value={search}
+                         onChange={event => setSearch(event.target.value)}
+                     />
                 </div>
+
 
                 <label className="checkbox-group">
                     <input
@@ -181,14 +169,42 @@ const courses = [
                 </button>
             </div>
 
-            <p>{filteredCourses.length} courses found</p>
-
             
+{/* Display the current status of the course search. */}
+{loading && (
+    <p>Loading courses...</p>
+)}
+
+{error && (
+    <p className="error-message">{error}</p>
+)}
+
+{!loading && !error && (
+    <>
+        <p>{filteredCourses.length} courses found</p>
+
+        <div className="course-results">
+            {filteredCourses.map(course => (
+                <CourseCard
+                    key={course.id}
+                    course={course}
+                />
+            ))}
+
+            {filteredCourses.length === 0 && (
+                <p>No matching courses found.</p>
+            )}
+        </div>
+    </>
+)}
             <div className="course-results">
                 {filteredCourses.map(course => (
+                    
                     <CourseCard
                         key={course.id}
                         course={course}
+                        addToCart={addToCart}
+                        isAdded={cart.some(item => item.id === course.id)}
                     />
                 ))}
 

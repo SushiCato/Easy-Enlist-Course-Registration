@@ -1,3 +1,4 @@
+const { searchCourses } = require("./controllers/courseSearchControl");
 const express = require("express");
 const cors = require("cors");
 const { connectDB } = require("./db");
@@ -13,6 +14,8 @@ app.get("/", (req, res) => {
 });
 
 // routes go here
+// Retrieve course information from MongoDB for the frontend.
+app.get("/api/courses", searchCourses);
 
 async function start() {
   try {

@@ -2,8 +2,8 @@
 instructor, meeting times, location, credits,
 & seat availability */
 
-function CourseCard({ course }) {
-    return (
+function CourseCard({ course, addToCart, isAdded }) {
+        return (
         <div className="course-card">
             <div className="course-header">
                 <div>
@@ -54,6 +54,22 @@ function CourseCard({ course }) {
                     <p>{course.semester}</p>
                 </div>
             </div>
+
+        {/* Allow students to add an available section to their cart. */}
+            <div className="course-actions">
+                <button
+                    className="add-button"
+                    onClick={() => addToCart(course)}
+                    disabled={isAdded || course.seats <= 0}
+                >
+                {isAdded
+                    ? 'Added to Cart'
+                    : course.seats <= 0
+                        ? 'Class Full'
+                        : '+ Add'}
+                    </button>
+            </div>
+
         </div>
     );
 }
