@@ -37,6 +37,10 @@ const ERRORS = {
     status: 422,
     message: (d) => `Section ${d.linkedClassNbr} isn't a lab/discussion for section ${d.classNbr}.`,
   },
+    LECTURE_REQUIRED: {
+    status: 422,
+    message: (d) => `Register for lecture section ${d.lectureClassNbr} first.`,
+  },
   NOT_REGISTERED: {
     status: 404,
     message: (d) => `You aren't registered for section ${d.classNbr}.`,
