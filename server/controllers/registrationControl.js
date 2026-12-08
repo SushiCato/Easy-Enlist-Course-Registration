@@ -45,7 +45,6 @@ async function findConflict(newSections, currentSections, session) {
   return null;
 }
 
-// POST /api/registrations   body: { classNbr, linkedClassNbr? }
 async function register(req, res) {
   const studentId = req.user && req.user.studentId;
   const { classNbr, linkedClassNbr } = req.body || {};
@@ -133,7 +132,7 @@ async function register(req, res) {
       const conflict = await findConflict(toEnroll, currentSections, session);
       if (conflict) throw new RegError("TIME_CONFLICT", conflict);
 
-      // save new rows, old "Dropped" rows stay as history
+      // save new rows, old Dropped rows stay as history
 
       const docs = toEnroll.map((s) => ({
         enrollmentId: "E" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
