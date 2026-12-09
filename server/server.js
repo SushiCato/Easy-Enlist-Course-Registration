@@ -1,3 +1,4 @@
+const { searchCourses } = require("./controllers/courseSearchControl");
 const express = require("express");
 const cors = require("cors");
 const { connectDB } = require("./db");
