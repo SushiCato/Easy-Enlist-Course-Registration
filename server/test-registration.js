@@ -2,13 +2,18 @@
 // Tests change the data, so re-seed before every run.
 const { client, db, connectDB } = require("./db");
 
+// These tests already require direct access to an isolated, seeded test database.
+const { createSession } = require("./accounts");
 const BASE = "http://localhost:9000/api/registrations";
 let pass = 0;
 let fail = 0;
 
 async function call(method, path, student, body) {
   const headers = { "Content-Type": "application/json" };
-  if (student) headers["x-student-id"] = student;
+  if (student) {
+    const record = await db.collection("students").findOne({ studentId: student });
+    if (record) headers.Authorization = "Bearer " + await createSession(record);
+  }
   const res = await fetch(BASE + path, {
     method,
     headers,
@@ -33,9 +38,9 @@ async function run() {
   await connectDB(); // used below to set up a couple of test situations directly in the db
 
   // --- bad requests ---
-  check("no login header", await call("POST", "/", null, { classNbr: "1010" }), 400, "BAD_REQUEST");
+  check("no login header", await call("POST", "/", null, { classNbr: "1010" }), 401);
   check("missing classNbr", await call("POST", "/", "S001", {}), 400, "BAD_REQUEST");
-  check("unknown student", await call("POST", "/", "S999", { classNbr: "1010" }), 404, "STUDENT_NOT_FOUND");
+  check("unknown student", await call("POST", "/", "S999", { classNbr: "1010" }), 401);
   check("unknown section", await call("POST", "/", "S001", { classNbr: "9999" }), 404, "SECTION_NOT_FOUND");
 
   // --- prereqs ---

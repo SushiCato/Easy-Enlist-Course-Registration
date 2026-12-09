@@ -31,7 +31,7 @@ const ERRORS = {
   LAB_REQUIRED: {
     status: 422,
     message: (d) =>
-      `${d.courseId} requires a linked section. Choose one of: ${d.options.join(", ")}.`,
+      `${d.courseId} requires one section per type (${d.types.join(", ")}). Available sections: ${d.options.join(", ")}.`,
   },
   INVALID_LINKED_SECTION: {
     status: 422,
@@ -40,6 +40,10 @@ const ERRORS = {
     LECTURE_REQUIRED: {
     status: 422,
     message: (d) => `Register for lecture section ${d.lectureClassNbr} first.`,
+  },
+  DROP_CONFIRMATION_REQUIRED: {
+    status: 409,
+    message: () => "Review the current list of affected sections and confirm the drop again.",
   },
   NOT_REGISTERED: {
     status: 404,

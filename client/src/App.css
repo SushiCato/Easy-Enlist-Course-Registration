@@ -330,3 +330,56 @@ button:disabled {
     padding: 24px;
     margin-top: 24px;
 }
+.account-panel { max-width: 760px; margin: 1rem auto; background: white; padding: 1.5rem; border-radius: 8px; }
+.account-panel label, .account-panel fieldset, .account-panel button { margin: .4rem 0; }
+.account-panel button + button { margin-left: .65rem; }
+.programs { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1rem; }
+.history-list { max-height: 15rem; overflow-y: auto; }
+.history-list label { display: block; }
+.notice { position: sticky; top: 0; z-index: 2; background: #f4eef8; border: 1px solid #785291; padding: .8rem; }
+.checkbox-group:has(input:disabled) { opacity: .55; }
+button:disabled { cursor: default; }
+
+.section-picker { width: min(94vw, 660px); max-height: 88vh; overflow: auto; border: 1px solid #ddd; border-radius: 8px; padding: clamp(18px,4vw,36px); background: white; color: #222; font-family: inherit; }
+.section-picker::backdrop { background: rgb(33 23 41 / 48%); }
+.picker-top, .picker-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.picker-top span { padding: 7px 12px; border-radius: 6px; background: #f5f6fa; color: #46166b; font-size: 24px; }
+.picker-top button, .clear-choice { background: transparent; border: 0; color: #46166b; cursor: pointer; }
+.picker-top button { font-size: 27px; }
+.section-picker h2 { color: #46166b; font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+.section-picker > p { color: #666; font-size: 14px; }
+.section-picker fieldset { padding: 0; border: 0; margin: 20px 0; }
+.section-picker legend { font-weight: bold; margin-bottom: 6px; }
+.picker-option { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid #ddd; border-radius: 8px; padding: 13px; margin: 7px 0; cursor: pointer; }
+.picker-option:has(input:checked) { border-color: #46166b; background: #f5f6fa; }
+.picker-option small { display: block; margin-top: 5px; color: #666; }
+.picker-option input { accent-color: #46166b; }
+.picker-option:has(input:disabled) { cursor: not-allowed; }
+.picker-option:focus-within { outline: 2px solid #46166b; outline-offset: 2px; }
+.picker-status { margin-left: auto; }
+.picker-actions button { flex: 1; }
+.picker-actions button:first-child { background: white; border: 1px solid #ccc; border-radius: 6px; color: #222; padding: 12px 20px; font: bold 14px Arial, sans-serif; cursor: pointer; }
+
+.week-scroll { overflow-x: auto; background: white; border: 1px solid #ddd; border-radius: 8px; }
+.week-grid { display: grid; min-width: fit-content; }
+.week-grid > div > strong { display: block; text-align: center; padding: 10px; color: #46166b; background: #f5f6fa; }
+.week-hour { height: 64px; padding: 5px; font-size: 13px; border-top: 1px solid #ddd; }
+.week-day { position: relative; border-left: 1px solid #ddd; background: repeating-linear-gradient(to bottom,#ddd 0 1px,transparent 1px 64px); }
+.week-event { position: absolute; inset-inline: 2px; background: #eee8f5; color: #401660; border-left: 3px solid #704293; border-radius: 4px; padding: 4px; overflow: hidden; font-size: 13px; }
+.week-event small { display: block; }
+.catalog-details { margin-top: 12px; }
+.catalog-details summary { cursor: pointer; font-weight: bold; color: #46166b; }
+
+.degree-page { max-width: 960px; margin-inline: auto; }
+.degree-program { margin-top: 16px; }
+.degree-program h4 { margin: 20px 0 8px; }
+.degree-list { list-style: none; padding: 0; margin: 0; }
+.degree-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #e5e5e5; }
+.degree-pending { color: #555; font-size: 14px; }
+
+.hidden-results { margin: 20px 0; padding: 16px; background: white; border: 1px solid #ddd; border-radius: 8px; }
+.hidden-results summary, .gen-ed-row summary { cursor: pointer; color: #46166b; }
+.hidden-results li { margin: 6px 0; }
+.gen-ed-row { padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+
+.search-query-fields { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px; }

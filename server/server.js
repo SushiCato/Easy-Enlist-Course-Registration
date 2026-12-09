@@ -1,42 +1,48 @@
 const { searchCourses } = require("./controllers/courseSearchControl");
 const express = require("express");
-const cors = require("cors");
+const accounts = require("./accounts");
 const { connectDB } = require("./db");
-const { register } = require("./controllers/registrationControl");
-const { drop } = require("./controllers/dropControl");
+const { register, registerCart } = require("./controllers/registrationControl");
+const { drop, previewDrop } = require("./controllers/dropControl");
 const { errorHandler } = require("./errors");
 const app = express();
 
 app.use(express.json());
-app.use(cors());
-
-// TEMPORARY mock login. Send header:  x-student-id: S003
-function mockLogin(req, res, next) {
-  req.user = { studentId: req.header("x-student-id") };
-  next();
-}
-
 // test route to check the server is running
 app.get("/", (req, res) => {
   res.json({ message: "Easy Enlist API is running" });
 });
 
-// routes go here currently mockLogin update later
-app.post("/api/registrations", mockLogin, register);
-app.delete("/api/registrations/:classNbr", mockLogin, drop);
+app.get("/api/catalog", accounts.catalog);
+app.post("/api/signup", accounts.signup);
+app.post("/api/login", accounts.login);
+app.use("/api", accounts.authenticate);
+app.post("/api/logout", accounts.logout);
+app.put("/api/account/programs", accounts.savePrograms);
+app.put("/api/history/:courseId", accounts.changeHistory);
+app.delete("/api/history/:courseId", accounts.changeHistory);
+app.get("/api/courses", searchCourses);
+app.post("/api/registrations/cart", registerCart);
+app.post("/api/registrations", register);
+app.get("/api/registrations/:classNbr/drop-preview", previewDrop);
+app.delete("/api/registrations/:classNbr", drop);
 
 // must stay below every route
 app.use(errorHandler);
 
 async function start() {
-  try {
-    await connectDB();
-    app.listen(9000, () => {
+  await connectDB();
+  await accounts.initializeAccounts();
+  return new Promise((resolve, reject) => {
+    const server = app.listen(9000, process.env.EASY_ENLIST_HOST, () => {
       console.log("Server running on http://localhost:9000");
+      resolve(server);
     });
-  } catch (error) {
-    console.log("Could not start server:", error.message);
-  }
+    server.once("error", reject);
+  });
 }
 
-start();
+if (require.main === module) {
+  start().catch(error => { console.error("Could not start server:", error.message); process.exit(1); });
+}
+module.exports = { start };

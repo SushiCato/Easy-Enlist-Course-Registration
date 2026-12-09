@@ -3,13 +3,18 @@
 // Tests change the data, so re-seed before every run.
 const { client, db, connectDB } = require("./db");
 
+// These tests already require direct access to an isolated, seeded test database.
+const { createSession } = require("./accounts");
 const BASE = "http://localhost:9000/api/registrations";
 let pass = 0;
 let fail = 0;
 
 async function drop(classNbr, student) {
   const headers = {};
-  if (student) headers["x-student-id"] = student;
+  if (student) {
+    const record = await db.collection("students").findOne({ studentId: student });
+    if (record) headers.Authorization = "Bearer " + await createSession(record);
+  }
   const res = await fetch(BASE + "/" + classNbr, { method: "DELETE", headers });
   return { status: res.status, data: await res.json() };
 }
@@ -48,7 +53,7 @@ async function run() {
   await connectDB();
 
   // --- error cases ---
-  check("no login header", await drop("1010", null), 400, "BAD_REQUEST");
+  check("no login header", await drop("1010", null), 401);
   check("unknown section", await drop("9999", "S003"), 404, "SECTION_NOT_FOUND");
   check("S001 drops a class they aren't in", await drop("1010", "S001"), 404, "NOT_REGISTERED");
 

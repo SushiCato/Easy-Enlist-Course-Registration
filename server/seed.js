@@ -22,7 +22,41 @@ const courses = [
   { courseId: "MATH367", subject: "MATH", courseNumber: "367", title: "Probability", credits: 3, description: "Probability theory and distributions." },
   { courseId: "PHY140", subject: "PHY", courseNumber: "140", title: "Physics I: Mechanics", credits: 3, description: "Kinematics, forces, and energy." },
   { courseId: "WRI105", subject: "WRI", courseNumber: "105", title: "Writing and Critical Inquiry", credits: 3, description: "Academic writing gen-ed." },
+  { courseId: "MATH230", subject: "MATH", courseNumber: "230", title: "Multivariable Calculus", credits: 3, description: "Sample course in multivariable calculus." },
+  { courseId: "MATH310", subject: "MATH", courseNumber: "310", title: "Differential Equations", credits: 3, description: "Sample course in differential equations." },
+  { courseId: "MATH330", subject: "MATH", courseNumber: "330", title: "Numerical Methods", credits: 3, description: "Sample course in numerical methods." },
+  { courseId: "STAT200", subject: "STAT", courseNumber: "200", title: "Introduction to Statistics", credits: 3, description: "Sample course in introduction to statistics." },
+  { courseId: "STAT240", subject: "STAT", courseNumber: "240", title: "Statistical Computing", credits: 3, description: "Sample course in statistical computing." },
+  { courseId: "STAT301", subject: "STAT", courseNumber: "301", title: "Statistical Inference", credits: 3, description: "Sample course in statistical inference." },
+  { courseId: "STAT310", subject: "STAT", courseNumber: "310", title: "Regression Analysis", credits: 3, description: "Sample course in regression analysis." },
+  { courseId: "STAT320", subject: "STAT", courseNumber: "320", title: "Experimental Design", credits: 3, description: "Sample course in experimental design." },
+  { courseId: "STAT340", subject: "STAT", courseNumber: "340", title: "Time Series", credits: 3, description: "Sample course in time series." },
+  { courseId: "STAT350", subject: "STAT", courseNumber: "350", title: "Sampling Methods", credits: 3, description: "Sample course in sampling methods." },
+  { courseId: "PHY150", subject: "PHY", courseNumber: "150", title: "Electricity and Magnetism", credits: 3, description: "Sample course in electricity and magnetism." },
+  { courseId: "PHY215", subject: "PHY", courseNumber: "215", title: "Modern Physics", credits: 3, description: "Sample course in modern physics." },
+  { courseId: "PHY250", subject: "PHY", courseNumber: "250", title: "Experimental Physics", credits: 3, description: "Sample course in experimental physics." },
+  { courseId: "PHY310", subject: "PHY", courseNumber: "310", title: "Thermal Physics", credits: 3, description: "Sample course in thermal physics." },
+  { courseId: "PHY330", subject: "PHY", courseNumber: "330", title: "Classical Mechanics", credits: 3, description: "Sample course in classical mechanics." },
+  { courseId: "PHY350", subject: "PHY", courseNumber: "350", title: "Quantum Physics", credits: 3, description: "Sample course in quantum physics." },
+  { courseId: "PHY365", subject: "PHY", courseNumber: "365", title: "Computational Physics", credits: 3, description: "Sample course in computational physics." },
+  { courseId: "AST101", subject: "AST", courseNumber: "101", title: "Introduction to Astronomy", credits: 3, description: "Sample course in introduction to astronomy." },
+  { courseId: "AST210", subject: "AST", courseNumber: "210", title: "Observational Astronomy", credits: 3, description: "Sample course in observational astronomy." },
+  { courseId: "AST230", subject: "AST", courseNumber: "230", title: "Stars and Galaxies", credits: 3, description: "Sample course in stars and galaxies." },
+  { courseId: "AST250", subject: "AST", courseNumber: "250", title: "Planetary Science", credits: 3, description: "Sample course in planetary science." },
+  { courseId: "AST320", subject: "AST", courseNumber: "320", title: "Cosmology", credits: 3, description: "Sample course in cosmology." },
 ];
+
+const subjectNames = {
+  "ICSI": "Computer Science",
+  "MATH": "Mathematics",
+  "PHY": "Physics",
+  "WRI": "Writing",
+  "STAT": "Statistics",
+  "AST": "Astronomy"
+};
+for (const course of courses) {
+  course.subjectName = subjectNames[course.subject];
+}
 
 // HAS PREREQ - one row per course -> required course
 const prerequisites = [
@@ -43,21 +77,49 @@ const prerequisites = [
   { courseId: "PHY140", requiredCourseId: "MATH111", reqType: "Coreq", minGrade: "C" },
 ];
 
-const programs = [
-  { programId: "CS-BS", programName: "Computer Science", programType: "Major" },
-  { programId: "MATH-MIN", programName: "Mathematics", programType: "Minor" },
+// Sample curricula. Every core course and the specified number of electives are required.
+const curricula = [
+  {
+    programId: "CS-BS", programName: "Computer Science", programType: "Major", electiveCoursesRequired: 3,
+    core: ["ICSI201", "ICSI210", "ICSI213", "ICSI311", "ICSI333", "ICSI403", "ICSI404", "MATH111", "MATH112"],
+    electives: ["ICSI410", "ICSI416", "ICSI418Y", "ICSI424"]
+  },
+  {
+    programId: "MATH-MIN", programName: "Mathematics", programType: "Minor", electiveCoursesRequired: 1,
+    core: ["MATH111", "MATH112", "MATH220", "MATH367"],
+    electives: ["MATH230", "MATH310", "MATH330"]
+  },
+  {
+    programId: "PHY-BS", programName: "Physics", programType: "Major", electiveCoursesRequired: 2,
+    core: ["PHY140", "PHY150", "PHY215", "PHY250", "PHY310", "PHY330", "MATH111", "MATH112", "MATH230"],
+    electives: ["PHY350", "PHY365", "AST230", "MATH310"]
+  },
+  {
+    programId: "STAT-BS", programName: "Statistics", programType: "Major", electiveCoursesRequired: 3,
+    core: ["STAT200", "STAT240", "STAT301", "STAT310", "STAT320", "MATH111", "MATH112", "MATH220", "MATH367"],
+    electives: ["STAT340", "STAT350", "MATH330", "ICSI201"]
+  },
+  {
+    programId: "AST-MIN", programName: "Astronomy", programType: "Minor", electiveCoursesRequired: 2,
+    core: ["AST101", "AST210", "PHY140"],
+    electives: ["AST230", "AST250", "AST320"]
+  },
+  {
+    programId: "STAT-MIN", programName: "Statistics", programType: "Minor", electiveCoursesRequired: 1,
+    core: ["STAT200", "STAT240", "MATH367"],
+    electives: ["STAT301", "STAT310", "STAT320"]
+  },
 ];
-
-// REQUIRES - one row per program -> course
+const programs = [];
 const programRequirements = [];
-for (const c of ["ICSI201", "ICSI210", "ICSI213", "ICSI311", "ICSI333", "ICSI403", "ICSI404", "MATH111", "MATH112"]) {
-  programRequirements.push({ programId: "CS-BS", courseId: c, category: "Core" });
-}
-for (const c of ["ICSI410", "ICSI416", "ICSI418Y", "ICSI424"]) {
-  programRequirements.push({ programId: "CS-BS", courseId: c, category: "Elective" });
-}
-for (const c of ["MATH111", "MATH112", "MATH220", "MATH367"]) {
-  programRequirements.push({ programId: "MATH-MIN", courseId: c, category: "Core" });
+for (const { core, electives, ...program } of curricula) {
+  programs.push(program);
+  for (const courseId of core) {
+    programRequirements.push({ programId: program.programId, courseId, category: "Core" });
+  }
+  for (const courseId of electives) {
+    programRequirements.push({ programId: program.programId, courseId, category: "Elective" });
+  }
 }
 
 const instructors = [
@@ -90,8 +152,41 @@ const sections = [
   { classNbr: "3001", courseId: "PHY140", seatLimit: 60, instructorId: "I001", location: "PH 129" },
   { classNbr: "4001", courseId: "WRI105", seatLimit: 25, instructorId: null, location: "HU 24" },
 ];
+// Give each added catalog course a section with a stable class number.
+const additionalSections = [
+  ["5000", "MATH230"],
+  ["5001", "MATH310"],
+  ["5002", "MATH330"],
+  ["5003", "STAT200"],
+  ["5004", "STAT240"],
+  ["5005", "STAT301"],
+  ["5006", "STAT310"],
+  ["5007", "STAT320"],
+  ["5008", "STAT340"],
+  ["5009", "STAT350"],
+  ["5010", "PHY150"],
+  ["5011", "PHY215"],
+  ["5012", "PHY250"],
+  ["5013", "PHY310"],
+  ["5014", "PHY330"],
+  ["5015", "PHY350"],
+  ["5016", "PHY365"],
+  ["5017", "AST101"],
+  ["5018", "AST210"],
+  ["5019", "AST230"],
+  ["5020", "AST250"],
+  ["5021", "AST320"],
+];
+for (const [classNbr, courseId] of additionalSections) {
+  sections.push({ classNbr, courseId, seatLimit: 30, instructorId: null, location: "TBA" });
+}
+// Same meeting hours across two terms let us check that conflicts stay within a semester.
+sections.push(
+  { classNbr: "6020", courseId: "ICSI213", term: "Fall 2027", seatLimit: 45, instructorId: "I003", location: "LC 5" },
+  { classNbr: "6030", courseId: "MATH367", term: "Fall 2027", seatLimit: 40, instructorId: "I004", location: "ES 143" }
+);
 for (const s of sections) {
-  s.term = TERM;
+  s.term = s.term || TERM;
   if (!s.sectionType) s.sectionType = "Lecture";
   if (!s.mode) s.mode = "In Person";
   if (!s.linkedTo) s.linkedTo = null;
@@ -125,12 +220,24 @@ addMeetings("2030", ["Mon", "Wed"], "13:30", "14:50"); // same time as 1020
 addMeetings("3001", ["Tue", "Thu"], "12:00", "13:20");
 addMeetings("4001", ["Mon", "Wed"], "12:00", "13:20");
 
+const timeSlots = [["09:00", "10:20"], ["10:30", "11:50"], ["13:30", "14:50"]];
+additionalSections.forEach(([classNbr], index) => {
+  const days = index % 2 === 0 ? ["Mon", "Wed"] : ["Tue", "Thu"];
+  const [start, end] = timeSlots[index % timeSlots.length];
+  addMeetings(classNbr, days, start, end);
+});
+
+addMeetings("6020", ["Mon", "Wed"], "13:30", "14:50");
+addMeetings("6030", ["Mon", "Wed"], "13:30", "14:50");
+
 const students = [
   { studentId: "S001", name: "Fresh Frank", email: "frank@univ.edu", classStanding: "Freshman" },
   { studentId: "S002", name: "Sophie Second", email: "sophie@univ.edu", classStanding: "Sophomore" },
   { studentId: "S003", name: "Jordan Junior", email: "jordan@univ.edu", classStanding: "Junior" },
   { studentId: "S004", name: "Sam Senior", email: "sam@univ.edu", classStanding: "Senior" },
   { studentId: "S005", name: "Taylor Transfer", email: "taylor@univ.edu", classStanding: "Junior" },
+  { studentId: "S006", name: "Riley Park", email: "riley@univ.edu", classStanding: "Freshman" },
+  { studentId: "S007", name: "Alex Reed", email: "alex@univ.edu", classStanding: "Freshman" },
 ];
 
 // DECLARES - which programs each student is in
@@ -142,6 +249,10 @@ const studentPrograms = [
   { studentId: "S004", programId: "CS-BS" },
   { studentId: "S005", programId: "CS-BS" },
   { studentId: "S005", programId: "MATH-MIN" },
+  { studentId: "S006", programId: "PHY-BS" },
+  { studentId: "S006", programId: "STAT-MIN" },
+  { studentId: "S007", programId: "STAT-BS" },
+  { studentId: "S007", programId: "AST-MIN" },
 ];
 
 // COMPLETED - one row per course a student finished
@@ -190,6 +301,20 @@ const data = {
   enrollments: enrollments,
 };
 
+for (const [collection, rows] of Object.entries(require("./expandedCatalog"))) {
+  data[collection].push(...rows);
+}
+
+// Illustrative catalog attributes for the sample programs.
+const { categories } = require("./generalEducation");
+const genEd = Object.fromEntries(Object.entries(categories).flatMap(([name, ids]) => ids.map(id => [id, name])));
+for (const course of courses) {
+  course.school = course.subject === "ICSI" ? "College of Engineering and Applied Sciences" : "College of Arts and Sciences";
+  course.genEd = genEd[course.courseId] || "None designated";
+  course.grading = "Letter grade";
+}
+for (const section of sections) section.session = section.classNbr === "1100" ? "6-week session" : "Full term";
+
 async function seed() {
   try {
     await connectDB();
@@ -201,9 +326,11 @@ async function seed() {
     console.log("Done seeding");
   } catch (error) {
     console.log("Seed failed:", error.message);
+    process.exitCode = 1;
   } finally {
     await client.close();
   }
 }
 
-seed();
+if (require.main === module) seed();
+module.exports = { courses, sections };
